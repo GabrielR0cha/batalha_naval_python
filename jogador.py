@@ -35,21 +35,12 @@ class Jogador:
             self._posicionamento_computador()
 
     def _posicionamento_humano(self):
-        print(f"\n{self.nome}, hora de posicionar sua frota!")
-
+        self.status_atual = "Posicione sua frota!"
         for navio in self.navios:
             posicionado = False
-
             while not posicionado:
-                
-                Terminal.exibir_cabecalho(self.nome, f"Posicionando: {navio.nome}")
-                self.tabuleiro.exibir(mostrar_navios=True)
-
-                if self.status_atual:
-                    print(f"\n📢 {self.status_atual}")
-                    self.status_atual = ""
-
-                print(f"\nNavio atual: {navio.nome} (Tamanho: {navio.tamanho})")
+                # Nova chamada de renderização unificada
+                Terminal.render_placement_screen(self, navio)
                 
                 coordenada = input("Digite a coordenada inicial (ex: A1): ").strip().upper()
                 orientacao = input("Orientação ([H]orizontal ou [V]ertical): ").strip().lower()
@@ -66,19 +57,20 @@ class Jogador:
 
                 if sucesso:
                     posicionado = True
+                    self.status_atual = f"Navio {navio.nome} posicionado com sucesso!"
                 else:
                     self.status_atual = "Posição inválida, tamanho incorreto ou obstruído."
 
     def _posicionamento_computador(self):
         
-        print(f"{self.name} está organizando a frota...")
+        print(f"{self.nome} está organizando a frota...")
 
         for navio in self.navios:
             posicionado = False
 
             while not posicionado:
 
-                letra = chr(ord('A') + random.randint(0, self.tabuleiro.tamanho - 1))
+                letra = chr(ord('A') + random.randint(0, self.tabuleiro.tamanho -1))
                 numero = random.randint(1, self.tabuleiro.tamanho)
                 coordenada = f"{letra}{numero}"
                 

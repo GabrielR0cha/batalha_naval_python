@@ -1,5 +1,6 @@
 import socket
 from jogo import Jogo
+from terminal import Terminal
 
 def obter_ip_local():
 
@@ -16,9 +17,10 @@ def obter_ip_local():
 
 def menu_pvp():
 
+    Terminal.exibir_cabecalho("JOGADOR VS JOGADOR")
+    
     while True:
         escolha = input(
-            "\n--- Modo Jogador vs Jogador ---\n"
             "1. Hospedar Partida (Server)\n"
             "2. Entrar em Partida (Client)\n"
             "Escolha uma opção: "
@@ -76,13 +78,11 @@ def menu_pvp():
 
 def main():
     
-    print("="*30)
-    print("   BEM-VINDO AO BATALHA NAVAL   ")
-    print("="*30)
+    Terminal.exibir_cabecalho("BATALHA NAVAL")
     
     while True:
 
-        print("\n--- MENU PRINCIPAL ---")
+        Terminal.exibir_cabecalho("MENU PRINCIPAL")
         
         opcao = input(
             "1. Jogar contra o Computador\n"
